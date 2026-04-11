@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CustomTextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <!-- Цвет обводки (обычный и в фокусе) -->
+        <item name="boxStrokeColor">#FF9500</item>
+        <!-- Цвет подсказки (хинта) -->
+        <item name="hintTextColor">#8E8E93</item>
+        <item name="android:textColorHint">#8E8E93</item>
+        <!-- Цвет фона полей -->
+        <item name="boxBackgroundColor">#2C2C2E</item>
+        <!-- Цвет текста внутри поля -->
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+</resources>
