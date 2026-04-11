@@ -11,7 +11,7 @@
 
 <br/>
 
-![Главный экран](screenshots/scr1.jpg)
+<img src="app/src/main/ic_launcher-playstore.png" width="120" alt="Логотип"/>
 
 </div>
 
