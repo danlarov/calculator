@@ -1,6 +1,7 @@
 package com.myapp.calculator.activities
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.TextView
@@ -76,8 +77,14 @@ class SetupPasswordActivity : AppCompatActivity() {
             if (prefsUtil.getSecurityQuestion() != null) showSecurityQuestionDialog(prefsUtil.getSecurityQuestion().toString())
             else Toast.makeText(this,
                 getString(R.string.security_question_not_set_yet), Toast.LENGTH_SHORT).show()
-
         }
+
+        binding.tvPrivacyPolicy.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW,
+                Uri.parse("https://gitverse.ru/danlarin/calculator/wiki/WIKICLCLTR65-1"))
+            startActivity(intent)
+        }
+
         binding2.btnChangePassword.setOnClickListener{
             val oldPassword = binding2.etOldPassword.text.toString()
             val newPassword = binding2.etNewPassword.text.toString()
@@ -120,7 +127,6 @@ class SetupPasswordActivity : AppCompatActivity() {
         val questionTextView: TextView = dialogView.findViewById(R.id.security_question)
         questionTextView.text = securityQuestion
 
-
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.answer_the_security_question))
             .setView(dialogView)
@@ -140,11 +146,9 @@ class SetupPasswordActivity : AppCompatActivity() {
                     }else {
                         Toast.makeText(this, getString(R.string.invalid_answer), Toast.LENGTH_SHORT).show()
                     }
-
                 }
             }
             .setNegativeButton(getString(R.string.cancel)) { dialog, _ ->
-
                 dialog.dismiss()
             }
             .show()
